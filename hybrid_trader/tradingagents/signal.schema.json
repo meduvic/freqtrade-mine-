@@ -1,0 +1,43 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:nabd:nabd-signals:v1",
+  "title": "Nabd validated TradingAgents signals",
+  "description": "Research signals only. This schema does not authorize exchange orders.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema", "signals"],
+  "properties": {
+    "schema": { "const": "nabd-signals/v1" },
+    "signals": {
+      "type": "array",
+      "maxItems": 10000,
+      "items": { "$ref": "#/$defs/signal" }
+    }
+  },
+  "$defs": {
+    "signal": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "signal_id", "type", "pair", "as_of", "side", "confidence",
+        "source", "validation", "sources"
+      ],
+      "properties": {
+        "signal_id": { "type": "string", "pattern": "^[A-Za-z0-9_.:-]{1,120}$" },
+        "type": { "const": "nabd_signal" },
+        "pair": { "type": "string", "pattern": "^[A-Z0-9]{2,20}/[A-Z0-9]{2,20}$" },
+        "as_of": { "type": "string", "format": "date-time" },
+        "side": { "enum": ["buy", "sell", "hold"] },
+        "confidence": { "type": "number", "minimum": 0, "maximum": 1 },
+        "source": { "const": "tradingagents" },
+        "validation": { "const": "nabd-v1" },
+        "rationale": { "type": "string", "maxLength": 2000 },
+        "sources": {
+          "type": "array",
+          "maxItems": 50,
+          "items": { "type": "string", "maxLength": 500 }
+        }
+      }
+    }
+  }
+}

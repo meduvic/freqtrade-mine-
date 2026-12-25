@@ -1,0 +1,16 @@
+{
+  "name": "nabd-hybrid-trader-dry-run",
+  "version": "0.2.0",
+  "private": true,
+  "type": "module",
+  "description": "Arabic responsive Dry Run dashboard prototype for a Freqtrade-based hybrid trading strategy",
+  "scripts": {
+    "start": "node server.mjs",
+    "test": "npm run test:node && npm run test:python",
+    "test:node": "node --test",
+    "test:python": "python3 -m unittest discover -s test -p 'test_*.py'"
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}

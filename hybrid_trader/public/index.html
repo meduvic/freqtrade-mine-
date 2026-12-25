@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#07111f" />
+    <meta name="description" content="نبض — لوحة تجريبية عربية لمتداول آلي Hybrid في وضع Dry Run" />
+    <title>نبض | Hybrid Trader</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <div class="ambient ambient-one" aria-hidden="true"></div>
+    <div class="ambient ambient-two" aria-hidden="true"></div>
+
+    <header class="topbar">
+      <a class="brand" href="/" aria-label="نبض — الصفحة الرئيسية">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 40 40" role="img">
+            <path d="M7 25.5 14 18l6 5L33 10" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+            <path d="M25 10h8v8" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+        </span>
+        <span class="brand-copy">
+          <strong>نبض</strong>
+          <small>Hybrid Trader</small>
+        </span>
+      </a>
+      <div class="topbar-actions">
+        <span id="connection-badge" class="status-badge status-demo">
+          <span class="status-dot"></span>
+          <span id="connection-text">وضع المحاكاة</span>
+        </span>
+        <button id="refresh-button" class="icon-button" type="button" aria-label="تحديث البيانات" title="تحديث البيانات">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11a8 8 0 1 0-2.3 5.7M20 4v7h-7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" /></svg>
+        </button>
+      </div>
+    </header>
+
+    <main class="container">
+      <section class="page-heading">
+        <div>
+          <p class="eyebrow">لوحة التحكم الذكية</p>
+          <h1>تداول آلي، بوضوح تام.</h1>
+          <p class="heading-description">تابع الاستراتيجية والإشارات والعمليات من مكان واحد — في وضع محاكاة آمن.</p>
+        </div>
+        <div class="heading-actions">
+          <button id="reset-button" class="button button-secondary" type="button">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4v6h6M4.5 10a8 8 0 1 1 .7 6.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" /></svg>
+            إعادة المحاكاة
+          </button>
+          <button id="toggle-button" class="button button-primary" type="button">
+            <span id="toggle-icon" class="button-icon" aria-hidden="true">Ⅱ</span>
+            <span id="toggle-text">إيقاف مؤقت</span>
+          </button>
+        </div>
+      </section>
+
+      <div id="notice" class="notice" role="status" hidden></div>
+
+      <section class="stats-grid" aria-label="ملخص المحفظة">
+        <article class="stat-card stat-card-featured">
+          <div class="stat-topline"><span>قيمة المحفظة</span><span class="stat-icon">◈</span></div>
+          <div class="stat-value"><span id="equity-value">—</span><small>USDT</small></div>
+          <p class="stat-caption">رصيد افتراضي تجريبي</p>
+        </article>
+        <article class="stat-card">
+          <div class="stat-topline"><span>صافي الربح</span><span class="stat-icon positive">↗</span></div>
+          <div id="pnl-value" class="stat-value positive-text">—</div>
+          <p class="stat-caption">أرباح محققة + عائمة</p>
+        </article>
+        <article class="stat-card">
+          <div class="stat-topline"><span>مراكز مفتوحة</span><span class="stat-icon">◫</span></div>
+          <div class="stat-value"><span id="open-trades-value">—</span><small>مركز</small></div>
+          <p id="open-trades-caption" class="stat-caption">من حد أقصى 3 مراكز</p>
+        </article>
+        <article class="stat-card">
+          <div class="stat-topline"><span>نسبة النجاح</span><span class="stat-icon">✓</span></div>
+          <div class="stat-value"><span id="win-rate-value">—</span><small>%</small></div>
+          <p class="stat-caption">من العمليات المغلقة</p>
+        </article>
+      </section>
+
+      <div class="dashboard-grid">
+        <section class="card chart-card">
+          <div class="card-header">
+            <div>
+              <p class="eyebrow">سوق العملات</p>
+              <h2>حركة الأسعار</h2>
+            </div>
+            <span id="chart-mode" class="mini-badge">بيانات محاكاة</span>
+          </div>
+          <div id="pair-tabs" class="pair-tabs" aria-label="اختيار الزوج"></div>
+          <div class="chart-summary">
+            <div>
+              <span id="chart-pair" class="chart-pair">BTC/USDT</span>
+              <span id="chart-price" class="chart-price ltr">—</span>
+            </div>
+            <span id="chart-change" class="change-badge ltr">—</span>
+          </div>
+          <div id="price-chart" class="price-chart" aria-label="رسم بياني لأسعار الإغلاق"></div>
+          <div class="chart-footer">
+            <span>إطار زمني تجريبي: 5 دقائق</span>
+            <span id="chart-updated" class="ltr">—</span>
+          </div>
+        </section>
+
+        <aside class="side-stack">
+          <section class="card strategy-card">
+            <div class="card-header">
+              <div>
+                <p class="eyebrow">منطق القرار</p>
+                <h2>الاستراتيجية</h2>
+              </div>
+              <span class="strategy-badge">Hybrid</span>
+            </div>
+            <div id="strategy-content"></div>
+          </section>
+
+          <section class="card risk-card">
+            <div class="card-header">
+              <div>
+                <p class="eyebrow">حماية أولًا</p>
+                <h2>إدارة المخاطر</h2>
+              </div>
+              <span class="risk-shield" aria-hidden="true">◇</span>
+            </div>
+            <div class="risk-list">
+              <div><span>حجم الصفقة</span><strong id="risk-stake">250 USDT</strong></div>
+              <div><span>Stop Loss</span><strong class="negative-text">−3%</strong></div>
+              <div><span>Take Profit</span><strong class="positive-text">+4%</strong></div>
+              <div><span>حد المراكز</span><strong id="risk-max-trades">3</strong></div>
+            </div>
+            <p class="risk-note">حدود وقائية إلزامية قبل أي تداول حقيقي.</p>
+          </section>
+        </aside>
+      </div>
+
+      <section class="card orders-card">
+        <div class="card-header">
+          <div>
+            <p class="eyebrow">سجل شفاف</p>
+            <h2>العمليات والأوامر</h2>
+          </div>
+          <span id="orders-count" class="count-badge">0 عملية</span>
+        </div>
+        <div class="table-wrap">
+          <table class="orders-table">
+            <thead>
+              <tr>
+                <th>الزوج</th>
+                <th>النوع</th>
+                <th>الحالة</th>
+                <th>سعر الدخول</th>
+                <th>السعر الحالي</th>
+                <th>الربح / الخسارة</th>
+                <th>الوقت</th>
+              </tr>
+            </thead>
+            <tbody id="orders-body"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="card signals-card">
+        <div class="card-header">
+          <div>
+            <p class="eyebrow">لماذا اتخذ الروبوت القرار؟</p>
+            <h2>آخر الإشارات</h2>
+          </div>
+          <span class="live-label"><span class="status-dot"></span> مباشر</span>
+        </div>
+        <div id="signals-list" class="signals-list"></div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <span>نبض · نموذج تعليمي Dry Run</span>
+      <span>ليست نصيحة استثمارية — لا توجد أوامر حقيقية في وضع المحاكاة.</span>
+    </footer>
+    <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+    <noscript>تحتاج إلى تفعيل JavaScript لعرض لوحة نبض.</noscript>
+    <script src="/app.js" defer></script>
+  </body>
+</html>

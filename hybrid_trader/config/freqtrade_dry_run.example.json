@@ -1,0 +1,45 @@
+{
+  "max_open_trades": 2,
+  "stake_currency": "USDT",
+  "stake_amount": 100,
+  "tradable_balance_ratio": 0.99,
+  "fiat_display_currency": "USD",
+  "timeframe": "5m",
+  "dataformat_ohlcv": "json",
+  "dry_run": true,
+  "dry_run_wallet": 10000,
+  "trading_mode": "spot",
+  "margin_mode": "",
+  "exchange": {
+    "name": "binance",
+    "api_key": "REPLACE_LOCALLY",
+    "secret": "REPLACE_LOCALLY",
+    "pair_whitelist": [
+      "BTC/USDT",
+      "ETH/USDT"
+    ],
+    "pair_blacklist": []
+  },
+  "pairlists": [
+    {
+      "method": "StaticPairList"
+    }
+  ],
+  "api_server": {
+    "enabled": false,
+    "listen_ip_address": "127.0.0.1",
+    "listen_port": 8080,
+    "verbosity": "error",
+    "username": "REPLACE_LOCALLY",
+    "password": "REPLACE_LOCALLY",
+    "jwt_secret_key": "REPLACE_WITH_A_LONG_RANDOM_SECRET"
+  },
+  "telegram": {
+    "enabled": false
+  },
+  "initial_state": "running",
+  "force_entry_enable": false,
+  "internals": {
+    "process_throttle_secs": 30
+  }
+}
