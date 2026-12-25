@@ -2,6 +2,9 @@ name: Freqtrade runtime provisioning
 
 on:
   workflow_dispatch:
+  push:
+    branches:
+      - arena/62b5be21-freqtrade-mine
 
 permissions:
   contents: read
