@@ -1,0 +1,36 @@
+name: Freqtrade runtime provisioning
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  python:
+    name: Python 3.12 and Freqtrade
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Install uv and Python 3.12
+        uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+        with:
+          activate-environment: true
+          python-version: "3.12"
+      - name: Install Freqtrade from this revision
+        run: |
+          uv pip install -r requirements.txt
+          uv pip install -e .
+      - name: Verify the runtime
+        run: |
+          python --version
+          freqtrade --version
+
+  docker:
+    name: Docker and Freqtrade image
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Verify Docker
+        run: docker --version
+      - name: Verify the Freqtrade image without trading
+        run: docker run --rm freqtradeorg/freqtrade:stable --version
